@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sound Effects Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔊</text></svg>"
+    />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="head">
+        <h1>Sound Effects Studio</h1>
+        <p class="sub">Describe a sound. Get an audio file.</p>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </header>
+
+      <form class="composer" id="form">
+        <label class="field">
+          <span class="label">Prompt</span>
+          <textarea
+            id="prompt"
+            name="prompt"
+            rows="3"
+            maxlength="450"
+            required
+            placeholder="Heavy wooden door slamming shut in a stone hallway, distant echo"
+            autofocus
+          ></textarea>
+          <span class="hint"><span id="count">0</span>/450 · ⌘/Ctrl + Enter to generate</span>
+        </label>
+
+        <div class="presets" id="presets" aria-label="Prompt ideas">
+          <button type="button" class="chip">Retro arcade coin pickup, bright 8-bit chime</button>
+          <button type="button" class="chip">Distant thunder rolling over a valley</button>
+          <button type="button" class="chip">Sci-fi door hissing open, pneumatic release</button>
+          <button type="button" class="chip">Crackling campfire with occasional pops</button>
+          <button type="button" class="chip">Sword unsheathing, metallic ring</button>
+        </div>
+
+        <div class="controls">
+          <div class="control">
+            <div class="control-head">
+              <label for="duration">Duration</label>
+              <label class="auto">
+                <input type="checkbox" id="autoDuration" checked />
+                Auto
+              </label>
+            </div>
+            <input type="range" id="duration" min="0.5" max="30" step="0.5" value="3" disabled />
+            <output id="durationOut" for="duration">Model decides</output>
+          </div>
+
+          <div class="control">
+            <div class="control-head">
+              <label for="influence">Prompt influence</label>
+            </div>
+            <input type="range" id="influence" min="0" max="1" step="0.05" value="0.3" />
+            <output id="influenceOut" for="influence">0.30 — balanced</output>
+          </div>
+
+          <div class="control">
+            <div class="control-head">
+              <label for="loop">Seamless loop</label>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="loop" />
+              <span>Make the clip loop cleanly (ambiences, engines)</span>
+            </label>
+          </div>
+        </div>
+
+        <button class="generate" id="generate" type="submit">Generate sound</button>
+        <p class="error" id="error" role="alert" hidden></p>
+      </form>
+
+      <section class="results" aria-label="Generated sounds">
+        <h2 class="results-head" id="resultsHead" hidden>Generated</h2>
+        <ul class="list" id="list"></ul>
+        <p class="empty" id="empty">Nothing generated yet.</p>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

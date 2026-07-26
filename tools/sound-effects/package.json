@@ -1,0 +1,16 @@
+{
+  "name": "streamlineflo-sfx",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Generate AI sound effects from text prompts",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test 'test/**/*.test.js'"
+  }
+}
